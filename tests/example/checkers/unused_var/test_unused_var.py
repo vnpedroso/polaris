@@ -10,12 +10,12 @@ from polaris.example.checkers.unused_variable import UnusedVarChecker
 @mark.example
 @mark.parametrize(
     "mock_scripts",
-    ["tests/example/linter/test_example_linter.yaml"],
+    ["tests/example/checkers/unused_var/test_unused_var.yaml"],
     indirect=True
 )
 @mark.parametrize(
     "load_expected_lint_results",
-    ["tests/example/linter/test_example_linter_expected.yaml"],
+    ["tests/example/checkers/unused_var/test_unused_var_expected.yaml"],
     indirect=True
 )
 def test_example_lint(mock_scripts, get_test_linter, load_expected_lint_results, capsys):
