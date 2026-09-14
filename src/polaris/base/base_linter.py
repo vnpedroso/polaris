@@ -93,7 +93,7 @@ class Linter:
         sentence = self.sentence
 
         if sentence:
-            sentence.convictions.sort(key=lambda conv: conv.offense.node.lineno)
+            sentence.convictions.sort(key=lambda c: (c.file_name, c.offense.node.lineno))
 
             for conviction in sentence.convictions:
                 scope_start         = conviction.offense.node.lineno
