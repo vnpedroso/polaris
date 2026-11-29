@@ -159,34 +159,34 @@ class Linter:
 
         return
 
-def run(self, paths: Sequence[str]) -> int:
-    """
-    Checks if the linter has checkers, handler and input paths
-    Collect files from the handler, runs the linter against each file.
-    Outputs the final Sentence and returns the result exit code
-    """
+    def run(self, paths: Sequence[str]) -> int:
+        """
+        Checks if the linter has checkers, handler and input paths
+        Collect files from the handler, runs the linter against each file.
+        Outputs the final Sentence and returns the result exit code
+        """
 
-    if not self.checkers:
-        print("Exiting.. no checkers defined")
-        sys.exit(2)
+        if not self.checkers:
+            print("Exiting.. no checkers defined")
+            sys.exit(2)
 
-    if not self.handler:
-        print("Exiting.. no handler defined")
-        sys.exit(2)
+        if not self.handler:
+            print("Exiting.. no handler defined")
+            sys.exit(2)
 
-    if not paths:
-        print("Exiting.. no input provided")
-        sys.exit(2)
+        if not paths:
+            print("Exiting.. no input provided")
+            sys.exit(2)
 
-    try:
-        for file in self.handler.collect(paths):
-            self.lint(file)
-    except SyntaxError as stx_err:
-        print(
-            f"Exiting... {type(stx_err).__name__}: {stx_err.msg} at {file}:{stx_err.lineno}:{stx_err.end_lineno}"
-        )
-        sys.exit(2)
+        try:
+            for file in self.handler.collect(paths):
+                self.lint(file)
+        except SyntaxError as stx_err:
+            print(
+                f"Exiting... {type(stx_err).__name__}: {stx_err.msg} at {file}:{stx_err.lineno}:{stx_err.end_lineno}"
+            )
+            sys.exit(2)
 
-    self.print_sentence()
+        self.print_sentence()
 
-    return self.exit_code
+        return self.exit_code
