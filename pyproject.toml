@@ -13,7 +13,7 @@ dependencies = [
 ]
 
 [project.scripts]
-example_lint = "polaris.example.linter.example_linter:example_lint"
+exp-linter = "polaris.example.example_linter:exp_linter"
 
 [build-system]
 requires = ["uv_build>=0.9.22,<0.10.0"]
