@@ -1,11 +1,13 @@
 from pytest import mark 
 
-from polaris.base.base_linter import Lint
+from click.testing import CliRunner
 
-from polaris.example.handlers.example_handler import ExampleHandler
+from polaris.base.base_linter import Linter
+from polaris.example.example_linter import exp_linter
 
-from polaris.example.checkers.unused_variable import UnusedVarChecker
+OFFENSE_CODE = "EXP_001"
 
+@mark.checker
 @mark.linter
 @mark.example
 @mark.parametrize(
@@ -18,22 +20,28 @@ from polaris.example.checkers.unused_variable import UnusedVarChecker
     ["tests/example/checkers/unused_var/test_unused_var_expected.yaml"],
     indirect=True
 )
-def test_example_lint(mock_scripts, get_test_linter, load_expected_lint_results, capsys):
+def test_example_lint(
+    mock_scripts,
+    load_expected_lint_results, 
+    monkeypatch,
+    patch_offense_code_fmt,
+    patch_severity_fmt
+):
 
-    dir_str, _  = mock_scripts
-    dir_list    = [dir_str]
+    monkeypatch.setattr(Linter, "_offense_code_fmt", patch_offense_code_fmt)
+    monkeypatch.setattr(Linter, "_severity_fmt", patch_severity_fmt)
 
-    handler     = ExampleHandler()
+    dir_str, _      = mock_scripts
+    runner          = CliRunner()
 
-    linter      =   get_test_linter
+    result          = runner.invoke(exp_linter, ["run", dir_str, "-c", OFFENSE_CODE])
+    stdout          = result.output
 
-    linter.checkers.add(UnusedVarChecker(offense_code="TEST_EXP_001"))
+    got_output      = set(stdout.splitlines())
+    want_output     = set(load_expected_lint_results.splitlines())
 
-    exit_code   =   Lint(linter,handler,dir_list)
-    stdout      =   capsys.readouterr().out
+    got_exit_code   = result.exit_code
+    want_exit_code  = 0
 
-    got      =   set(stdout.splitlines())
-    want     =   set(load_expected_lint_results.splitlines())
-
-    assert got          == want
-    assert exit_code    ==  0 
+    assert got_output       ==  want_output
+    assert got_exit_code    ==  want_exit_code

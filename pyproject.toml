@@ -8,11 +8,12 @@ authors = [
 ]
 requires-python = ">=3.12"
 dependencies = [
+    "click>=8.5.1",
     "colorama>=0.4.6",
 ]
 
 [project.scripts]
-example_lint = "polaris.example.linter.example_linter:example_lint"
+exp-linter = "polaris.example.example_linter:exp_linter"
 
 [build-system]
 requires = ["uv_build>=0.9.22,<0.10.0"]
@@ -20,6 +21,7 @@ build-backend = "uv_build"
 
 [dependency-groups]
 test = [
+    "click>=8.5.1",
     "pytest>=9.1.1",
     "pyyaml>=6.0.3",
 ]
