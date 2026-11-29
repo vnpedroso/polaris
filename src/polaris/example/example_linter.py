@@ -54,6 +54,6 @@ def run(ctx: click.Context, files, checks):
             ck for ck in linter.checkers if ck.offense_code.lower() in wanted
         }
 
-        # click discards return values of its commands, exit code must set explicitly through the click.Context
-        exit_code = linter.run(files)
-        ctx.exit(exit_code)
+    # click discards return values of its commands, exit code must set explicitly through the click.Context
+    exit_code = linter.run(files)
+    ctx.exit(exit_code)
