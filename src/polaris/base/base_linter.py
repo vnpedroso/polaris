@@ -159,7 +159,7 @@ class Linter:
 
         return
 
-def run(self, paths: Sentence[str]) -> int:
+def run(self, paths: Sequence[str]) -> int:
     """
     Checks if the linter has checkers, handler and input paths
     Collect files from the handler, runs the linter against each file.
